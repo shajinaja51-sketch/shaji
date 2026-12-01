@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>หน้าแรก | เที่ยวบ้านเรา</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- แถบเมนูหลักมาตรฐานทุกหน้า -->
+  <header class="site-navbar">
+    <div class="nav-container">
+      <a class="site-brand" href="index.html">
+        <span class="brand-icon-wrap"><i class="bi bi-compass-fill"></i></span>
+        <span class="brand-text">
+          <span class="brand-title">เที่ยวบ้านเรา</span>
+          <span class="brand-sub">ประจวบคีรีขันธ์</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" onclick="toggleMenu()">
+        <i class="bi bi-list"></i> เมนู
+      </button>
+      <nav aria-label="เมนูหลัก">
+        <ul class="site-nav-list" id="mainNavList">
+          <li><a href="index.html" class="active" aria-current="page"><i class="bi bi-house-door-fill"></i> หน้าแรก</a></li>
+          <li><a href="places.html"><i class="bi bi-geo-alt-fill"></i> ที่เที่ยว</a></li>
+          <li><a href="food.html"><i class="bi bi-cup-hot-fill"></i> อาหาร</a></li>
+          <li><a href="plan.html"><i class="bi bi-calendar2-week-fill"></i> แผนเที่ยว</a></li>
+          <li><a href="travel.html"><i class="bi bi-signpost-split-fill"></i> ข้อมูลการเดินทาง</a></li>
+          <li><a href="login.html" class="nav-login"><i class="bi bi-person-circle"></i> เข้าสู่ระบบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ส่วนแบนเนอร์ต้อนรับ -->
+  <section class="page-hero">
+    <div class="nav-container" style="display:block;">
+      <span class="hero-badge"><i class="bi bi-geo-alt-fill"></i> จังหวัดประจวบคีรีขันธ์</span>
+      <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+      <p>ชวนเดินตลาด ชิมอาหารทะเลพื้นถิ่น และพักชมวิวทะเลสวยทั้ง 8 อำเภอของจังหวัดประจวบคีรีขันธ์</p>
+    </div>
+  </section>
+
+  <!-- เนื้อหาหลัก -->
+  <main class="page-container">
+
+    <!-- สไลด์ภาพสถานที่ท่องเที่ยว -->
+    <section aria-label="ภาพบรรยากาศสถานที่ท่องเที่ยว">
+      <div class="slider-wrapper">
+        <div class="slides" id="slidesTrack">
+          <div class="slide-item">
+            <img src="images/KLM.jpg" alt="เขาล้อมหมวก">
+            <div class="slide-caption">
+              <h3>เขาล้อมหมวก · อ.เมืองประจวบคีรีขันธ์</h3>
+              <p>จุดชมวิวมุมสูง มองเห็นอ่าวประจวบฯ และอ่าวมะนาวแบบ 360 องศา</p>
+            </div>
+          </div>
+          <div class="slide-item">
+            <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+            <div class="slide-caption">
+              <h3>อ่าวมะนาว · อ.เมืองประจวบคีรีขันธ์</h3>
+              <p>ชายหาดโค้งสวยน้ำใส บรรยากาศเงียบสงบเหมาะแก่การพักผ่อน</p>
+            </div>
+          </div>
+          <div class="slide-item">
+            <img src="images/lukmuang.jpg" alt="ศาลหลักเมืองประจวบคีรีขันธ์">
+            <div class="slide-caption">
+              <h3>ศาลหลักเมืองประจวบคีรีขันธ์</h3>
+              <p>สิ่งศักดิ์สิทธิ์คู่บ้านคู่เมือง โดดเด่นด้วยสถาปัตยกรรมศิลปะลพบุรี</p>
+            </div>
+          </div>
+          <div class="slide-item">
+            <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+            <div class="slide-caption">
+              <h3>เขาช่องกระจก · อ.เมืองประจวบคีรีขันธ์</h3>
+              <p>เดินขึ้นบันไดชมวิวสามอ่าวจากมุมสูง พร้อมสักการะพระบรมสารีริกธาตุ</p>
+            </div>
+          </div>
+          <div class="slide-item">
+            <img src="images/sapanpla.jpg" alt="สะพานสราญวิถี">
+            <div class="slide-caption">
+              <h3>สะพานสราญวิถี · อ่าวประจวบฯ</h3>
+              <p>สะพานสีแดงริมทะเล ยามเช้าและยามเย็นบรรยากาศดีเหมาะเดินเล่นรับลม</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="slider-btn prev" type="button" aria-label="ภาพก่อนหน้า" onclick="changeSlide(-1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="slider-btn next" type="button" aria-label="ภาพถัดไป" onclick="changeSlide(1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- จุดแสดงตำแหน่งภาพ -->
+      <div class="dots" id="sliderDots">
+        <span onclick="currentSlide(0)"></span>
+        <span onclick="currentSlide(1)"></span>
+        <span onclick="currentSlide(2)"></span>
+        <span onclick="currentSlide(3)"></span>
+        <span onclick="currentSlide(4)"></span>
+      </div>
+    </section>
+
+    <!-- กล่องแนะนำหน้าสำคัญ -->
+    <section class="content-card" style="text-align:center;">
+      <h2 class="section-heading">เริ่มต้นวางแผนทริปประจวบคีรีขันธ์</h2>
+      <p style="color: var(--muted); max-width: 650px; margin: 0.35rem auto 1.35rem;">
+        เลือกสำรวจแหล่งท่องเที่ยว ร้านอาหารแนะนำ เส้นทางเที่ยว และข้อมูลการเดินทางได้ทุกหน้า
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
+        <a class="btn-forest" href="places.html"><i class="bi bi-map"></i> ดูแหล่งท่องเที่ยว</a>
+        <a class="btn-outline-forest" href="food.html"><i class="bi bi-cup-hot"></i> ร้านอาหารเด็ด</a>
+        <a class="btn-outline-forest" href="plan.html"><i class="bi bi-calendar-check"></i> ดูแผนเที่ยว</a>
+        <a class="btn-outline-forest" href="travel.html"><i class="bi bi-signpost-split"></i> ข้อมูลการเดินทาง</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ส่วนท้ายเว็บมาตรฐานทุกหน้า -->
+  <footer class="site-footer">
+    <p>ศุภิสรา เฉลียวยิ่ง 075 | งานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+    <p>เที่ยวบ้านเรา · จังหวัดประจวบคีรีขันธ์</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("mainNavList");
+      const btn = document.querySelector(".nav-toggle");
+      const isOpen = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen);
+    }
+
+    let slideIndex = 0;
+    const slides = document.getElementById("slidesTrack");
+    const items = document.querySelectorAll(".slide-item");
+    const dots = document.querySelectorAll("#sliderDots span");
+    const totalSlides = items.length;
+
+    function showSlide(index) {
+      if (index >= totalSlides) slideIndex = 0;
+      else if (index < 0) slideIndex = totalSlides - 1;
+      else slideIndex = index;
+
+      slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[slideIndex].classList.add("active");
+    }
+
+    function changeSlide(step) {
+      showSlide(slideIndex + step);
+    }
+
+    function currentSlide(index) {
+      showSlide(index);
+    }
+
+    setInterval(() => changeSlide(1), 4000);
+    showSlide(0);
+  </script>
+</body>
+</html>

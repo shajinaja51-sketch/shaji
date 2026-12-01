@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>ร้านอาหารประจวบคีรีขันธ์ | เที่ยวบ้านเรา</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+  <style>
+    .search-panel {
+      background-color: var(--ivory-card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(14, 32, 54, 0.04);
+      padding: 1.25rem;
+      margin-top: -2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .form-control, .form-select {
+      min-height: 46px;
+      border-color: #cfd6df;
+      background-color: var(--ivory-card);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--royal-slate);
+      box-shadow: 0 0 0 3px rgba(25, 56, 92, 0.11);
+      background-color: var(--ivory-card);
+    }
+    .district-chip {
+      border: 1px solid #cfd6df;
+      background-color: var(--ivory-card);
+      color: var(--ink-navy);
+      border-radius: 50rem;
+      padding: 0.36rem 0.86rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .district-chip:hover, .district-chip.active {
+      color: #f8f7f4;
+      background-color: var(--royal-slate);
+      border-color: var(--royal-slate);
+    }
+    .restaurant-card {
+      height: 100%;
+      background-color: var(--ivory-card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(14, 32, 54, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .restaurant-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(14, 32, 54, 0.06);
+    }
+    .food-photo {
+      height: 190px;
+      width: 100%;
+      object-fit: cover;
+      background-color: #dfe4ea;
+      display: block;
+    }
+    .restaurant-card .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .district-tag {
+      display: inline-block;
+      background-color: var(--mist-navy);
+      color: var(--royal-slate);
+      border-radius: 50rem;
+      padding: 0.22rem 0.68rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+    }
+    .restaurant-meta { color: var(--steel-muted); font-size: 0.88rem; }
+    .maps-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: auto;
+      text-decoration: none;
+      background-color: var(--mist-navy);
+      color: var(--ink-navy);
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 0.56rem 0.9rem;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .maps-btn:hover { background-color: var(--royal-slate); color: #f8f7f4; }
+    .no-results {
+      display: none;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      background-color: var(--ivory-card);
+      border: 1px dashed #cfd6df;
+      border-radius: 12px;
+      color: var(--steel-muted);
+    }
+    .note { background-color: var(--mist-navy); border: 1px solid var(--hairline); border-radius: 12px; }
+    .photo-credit { font-size: 0.72rem; color: var(--steel-muted); padding: 0.4rem 1.25rem 0; background-color: var(--ivory-card); }
+    .photo-credit a { color: var(--royal-slate); text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- แถบเมนูหลักมาตรฐานทุกหน้า -->
+  <header class="site-navbar">
+    <div class="nav-container">
+      <a class="site-brand" href="index.html">
+        <span class="brand-icon-wrap"><i class="bi bi-compass-fill"></i></span>
+        <span class="brand-text">
+          <span class="brand-title">เที่ยวบ้านเรา</span>
+          <span class="brand-sub">ประจวบคีรีขันธ์</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" onclick="toggleMenu()">
+        <i class="bi bi-list"></i> เมนู
+      </button>
+      <nav aria-label="เมนูหลัก">
+        <ul class="site-nav-list" id="mainNavList">
+          <li><a href="index.html"><i class="bi bi-house-door-fill"></i> หน้าแรก</a></li>
+          <li><a href="places.html"><i class="bi bi-geo-alt-fill"></i> ที่เที่ยว</a></li>
+          <li><a href="food.html" class="active" aria-current="page"><i class="bi bi-cup-hot-fill"></i> อาหาร</a></li>
+          <li><a href="plan.html"><i class="bi bi-calendar2-week-fill"></i> แผนเที่ยว</a></li>
+          <li><a href="travel.html"><i class="bi bi-signpost-split-fill"></i> ข้อมูลการเดินทาง</a></li>
+          <li><a href="login.html" class="nav-login"><i class="bi bi-person-circle"></i> เข้าสู่ระบบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <header class="page-hero hero-food">
+    <div class="container">
+      <span class="hero-badge"><i class="bi bi-geo-alt-fill"></i> กินเที่ยวทั่วประจวบคีรีขันธ์</span>
+      <h1>รวมร้านอาหารเด็ด 8 อำเภอ</h1>
+      <p>ตามหาร้านดัง ร้านท้องถิ่น และซีฟู้ดสด ๆ ตั้งแต่หัวหินลงไปถึงบางสะพานน้อย เลือกอำเภอแล้วกดเปิด Google Maps เพื่อนำทางไปยังร้านได้เลย</p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+    <section aria-label="ค้นหาร้านอาหาร" class="search-panel">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-6">
+          <label class="form-label fw-bold" for="searchInput">ค้นหาร้านหรือประเภทอาหาร</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input class="form-control" id="searchInput" placeholder="เช่น ซีฟู้ด, ครัวลัดดา, ก๋วยเตี๋ยว" type="search"/>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <label class="form-label fw-bold" for="districtSelect">เลือกอำเภอ</label>
+          <select class="form-select" id="districtSelect">
+            <option value="all">ทุกอำเภอ</option>
+            <option>หัวหิน</option>
+            <option>ปราณบุรี</option>
+            <option>สามร้อยยอด</option>
+            <option>กุยบุรี</option>
+            <option>เมืองประจวบคีรีขันธ์</option>
+            <option>ทับสะแก</option>
+            <option>บางสะพาน</option>
+            <option>บางสะพานน้อย</option>
+          </select>
+        </div>
+        <div class="col-lg-2 d-grid">
+          <button class="btn-forest" id="resetButton" type="button" style="min-height:48px;">
+            <i class="bi bi-arrow-counterclockwise"></i> ล้างค้นหา
+          </button>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3" id="districtPills">
+        <button class="district-chip active" data-district="all" type="button">ทั้งหมด</button>
+        <button class="district-chip" data-district="หัวหิน" type="button">หัวหิน</button>
+        <button class="district-chip" data-district="ปราณบุรี" type="button">ปราณบุรี</button>
+        <button class="district-chip" data-district="สามร้อยยอด" type="button">สามร้อยยอด</button>
+        <button class="district-chip" data-district="กุยบุรี" type="button">กุยบุรี</button>
+        <button class="district-chip" data-district="เมืองประจวบคีรีขันธ์" type="button">เมืองประจวบฯ</button>
+        <button class="district-chip" data-district="ทับสะแก" type="button">ทับสะแก</button>
+        <button class="district-chip" data-district="บางสะพาน" type="button">บางสะพาน</button>
+        <button class="district-chip" data-district="บางสะพานน้อย" type="button">บางสะพานน้อย</button>
+      </div>
+    </section>
+
+    <section class="pt-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+        <div>
+          <p class="fw-semibold mb-1" style="color:var(--royal-slate);">LOCAL FOOD GUIDE</p>
+          <h2 class="section-heading mb-1">ร้านอาหารแนะนำ</h2>
+          <p class="text-secondary mb-0">กดปุ่ม “เปิด Google Maps” เพื่อค้นหาพิกัดร้านและเริ่มนำทาง</p>
+        </div>
+        <span class="badge text-bg-light border text-secondary fs-6" id="resultCount">กำลังแสดงร้านอาหาร</span>
+      </div>
+
+      <div class="row g-4" id="restaurantGrid">
+        <!-- HUA HIN -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="หัวหิน" data-search="โกหมาก หัวหิน อาหารไทย ซีฟู้ด หมูโกหมาก">
+          <article class="restaurant-card">
+            <img alt="หน้าร้านโกหมาก หัวหิน" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/f7/db/b9/caption.jpg?h=1100&amp;s=1&amp;w=1100"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.tripadvisor.com/Restaurant_Review-g297922-d14957609-Reviews-Ko_Mark_Restaurant-Hua_Hin_Prachuap_Khiri_Khan_Province.html" rel="noopener" target="_blank">Tripadvisor</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">หัวหิน · อาหารไทย</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ร้านโกหมาก (Ko Mark)</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ซอยหัวหิน 30</p>
+              <p class="mb-3 text-secondary">ร้านอาหารไทยรสเข้มข้น เมนูที่มีคนแนะนำ ได้แก่ หมูโกหมากและอาหารทะเล เหมาะกับมื้อกลางวันหรือมื้อเย็น</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ko+Mark+Restaurant+Hua+Hin+Prachuap+Khiri+Khan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="หัวหิน" data-search="อ่าวตะเกียบซีฟู้ด หัวหิน ซีฟู้ด เขาตะเกียบ">
+          <article class="restaurant-card">
+            <img alt="ร้านอ่าวตะเกียบ ซีฟู้ด หัวหิน" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://aowtakiabseafood.com/wp-content/uploads/2023/12/3-2-1024x1024.png"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://aowtakiabseafood.com/huahin/place-to-stop-during-your-roadtrip-to-huahin/" rel="noopener" target="_blank">เว็บไซต์ร้านอ่าวตะเกียบ ซีฟู้ด</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">หัวหิน · ซีฟู้ดริมทะเล</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">อ่าวตะเกียบ ซีฟู้ด</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ซอยอ่าวหัวดอน 15 เขาตะเกียบ</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลใกล้ชายหาด เมนูที่ถูกกล่าวถึงบ่อย ได้แก่ ปลากะพงทอดน้ำปลา ข้าวผัดปู และหอยนางรม</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Aowtakiab+Seafood+Hua+Hin" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="หัวหิน" data-search="เจ๊กเปี๊ยะ กาแฟโบราณ อาหารเช้า หัวหิน">
+          <article class="restaurant-card">
+            <img alt="บรรยากาศภายในร้านเจ๊กเปี๊ยะ หัวหิน" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://ak-d.tripcdn.com/images/1mi712234ahpko60gBAF2.jpg?proc=source%2Ftrip"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://th.trip.com/moments/detail/hua-hin-674-119111556/" rel="noopener" target="_blank">Trip.com</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">หัวหิน · ร้านเก่าแก่</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">เจ๊กเปี๊ยะ</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ย่านตลาดเก่าหัวหิน</p>
+              <p class="mb-3 text-secondary">ร้านเก่าแก่ที่เป็นที่รู้จักเรื่องกาแฟโบราณและอาหารเช้าแบบง่าย ๆ ในย่านเมืองหัวหิน</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jek+Pia+Hua+Hin+Prachuap+Khiri+Khan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- PRANBURI -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="ปราณบุรี" data-search="อุดมโภชนา ปากน้ำปราณ ซีฟู้ด ปลาหมึกแดดเดียว">
+          <article class="restaurant-card">
+            <img alt="บรรยากาศร้านอุดมโภชนา ปากน้ำปราณ" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/1920x0/2022/10/15/fd29252461b545dcbe204dcffe577bf8.jpg"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.wongnai.com/reviews/3728bb24344c4282ac5f71e65ff3e427" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">ปราณบุรี · ร้านเก่าแก่</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">อุดมโภชนา</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ปากน้ำปราณ</p>
+              <p class="mb-3 text-secondary">ร้านซีฟู้ดชื่อดังของปากน้ำปราณ เป็นที่รู้จักเรื่องปลาหมึกแดดเดียวและอาหารทะเลสด</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Udom+Pochana+Pak+Nam+Pran" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="ปราณบุรี" data-search="ครัวเจ๊แมว ปากน้ำปราณ ซีฟู้ด ปูผัดพริกเหลือง">
+          <article class="restaurant-card">
+            <img alt="ภาพอาหารทะเลจากรีวิวร้านอาหารในประจวบฯ" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://ak-d.tripcdn.com/images/1mi1o224x8w737trh63DC.jpg?proc=source%2Ftrip"/>
+            <div class="photo-credit">ภาพอาหารทะเลจาก <a href="https://th.trip.com/moments/detail/hua-hin-674-124145009/" rel="noopener" target="_blank">Trip.com</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">ปราณบุรี · ซีฟู้ด</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ครัวเจ๊แมว ปากน้ำปราณ</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ปากน้ำปราณ</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลท้องถิ่นที่มีชื่อเสียง เมนูที่ถูกพูดถึง ได้แก่ ปูผัดพริกเหลืองและน้ำพริกไข่ปู</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Krua+Jae+Maew+Pak+Nam+Pran" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- SAM ROI YOT -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="สามร้อยยอด" data-search="ครัวลัดดา Ladda Restaurant สามร้อยยอด ซีฟู้ด ปลาเก๋า">
+          <article class="restaurant-card">
+            <img alt="ภาพอาหารและบรรยากาศร้านครัวลัดดา" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/1920x0/2025/09/25/cdc8cdc0e68d496485c5a1216d8dcbd6.jpg"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.wongnai.com/articles/ladda-restaurant" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">สามร้อยยอด · ซีฟู้ด</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ครัวลัดดา (Ladda Restaurant)</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ตำบลสามร้อยยอด</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลที่ได้รับความนิยมในพื้นที่ มีชื่อเรื่องวัตถุดิบปลาสด เหมาะแวะรับประทานระหว่างเที่ยวเขาสามร้อยยอด</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ladda+Restaurant+Sam+Roi+Yot" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="สามร้อยยอด" data-search="ร้านอาหารจิ๋มแดง สามร้อยยอด ซีฟู้ด หมึกดำ">
+          <article class="restaurant-card">
+            <img alt="บรรยากาศร้านจิ๋ม-แดง ริมหาดสามร้อยยอด" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://s.isanook.com/tr/0/ud/278/1392619/photo_4.jpg"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.sanook.com/travel/1392619/" rel="noopener" target="_blank">Sanook Travel</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">สามร้อยยอด · อาหารทะเล</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ร้านอาหารจิ๋ม-แดง</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ชายหาดสามร้อยยอด</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลท้องถิ่นใกล้ชายหาด มีเมนูอาหารทะเลและเมนูหมึกดำที่ลูกค้าพูดถึง</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jim+Dang+Restaurant+Sam+Roi+Yot" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- KUI BURI -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="กุยบุรี" data-search="อ่าวไทยซีฟู้ด กุยบุรี อาหารทะเล">
+          <article class="restaurant-card">
+            <img alt="บรรยากาศร้านอ่าวไทยซีฟู้ด กุยบุรี" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://www.lemon8-app.com/seo/image?index=3&amp;item_id=7106152907195679234&amp;sign=42dda973e685bc558846250d124c59c8"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.lemon8-app.com/@korrongla/7106152907195679234?region=th" rel="noopener" target="_blank">Lemon8</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">กุยบุรี · ซีฟู้ด</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ร้านอาหารอ่าวไทยซีฟู้ด</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> อำเภอกุยบุรี</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลบรรยากาศสบาย ๆ มีเมนูอาหารทะเลสดและอาหารไทย เหมาะกับครอบครัว</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ao+Thai+Seafood+Kui+Buri" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="กุยบุรี" data-search="ริมคลองซีฟู้ด กุยบุรี อาหารทะเล แกงใบชะคราม">
+          <article class="restaurant-card">
+            <img alt="ภาพอาหารทะเลจากรีวิวร้านอาหารในประจวบฯ" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://f.ptcdn.info/977/089/000/migz4g7ioKK09Y1RS6l-o.jpg"/>
+            <div class="photo-credit">ภาพอาหารทะเลจาก <a href="https://pantip.com/topic/43871362" rel="noopener" target="_blank">Pantip</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">กุยบุรี · ร้านท้องถิ่น</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ริมคลองซีฟู้ด กุยบุรี</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ตำบลกุยเหนือ</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลท้องถิ่น เมนูที่มีผู้รีวิวกล่าวถึง ได้แก่ แกงใบชะครามและอาหารทะเลตามฤดูกาล</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rim+Khlong+Seafood+Kui+Buri" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- MUEANG -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="เมืองประจวบคีรีขันธ์" data-search="ครัวอินทาวน์ เมืองประจวบ ซีฟู้ด อ่าวประจวบ">
+          <article class="restaurant-card">
+            <img alt="อาหารทะเลสดที่ครัวอินทาวน์ ประจวบคีรีขันธ์" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://storage.googleapis.com/tripniceday/uploads/places/1758091926707.webp"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.tripniceday.com/place/ครัวอินทาวน์-ประจวบคีรีขันธ์" rel="noopener" target="_blank">TripNiceDay</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">เมืองประจวบฯ · ซีฟู้ดริมทะเล</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ครัวอินทาวน์ (In Town Seafood)</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ถนนเลียบชายทะเล อำเภอเมืองประจวบฯ</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลริมถนนชายทะเล มีอาหารทะเลสดและเมนูไทย เช่น ปลาหมึกย่างและต้มยำทะเล</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=In+Town+Seafood+Prachuap+Khiri+Khan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="เมืองประจวบคีรีขันธ์" data-search="ครัวลุงหมึก ป้าหลอด ซีฟู้ด เมืองประจวบ">
+          <article class="restaurant-card">
+            <img alt="ภาพอาหารจากรีวิวร้านลุงหมึก ป้าหลอด" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://t1.blockdit.com/photos/2023/12/656984c2256316d3cc3385b9_800x0xcover_YY1gzlq5.jpg"/>
+            <div class="photo-credit">ภาพอาหารจาก <a href="https://www.blockdit.com/posts/656986190ab78cf89661476e" rel="noopener" target="_blank">Blockdit</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">เมืองประจวบฯ · ซีฟู้ด</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ครัวลุงหมึก ป้าหลอด</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ถนนเลียบชายทะเล อ่าวประจวบ</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลสไตล์ท้องถิ่น มีเมนูปลา หมึก และอาหารทะเลปรุงแบบไทย</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lung+Mug+Pa+Lord+Seafood+Prachuap" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- THAP SAKAE -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="ทับสะแก" data-search="ครัวชาวประมง ทับสะแก อาหารทะเล">
+          <article class="restaurant-card">
+            <img alt="หน้าร้านครัวชาวประมง ทับสะแก" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/1920x0/2024/02/26/2a59a98540ba4da4aba546abad7743cf.jpg"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.wongnai.com/reviews/1b317445da37456a8042a1f6bd2a241f" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">ทับสะแก · อาหารทะเล</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ครัวชาวประมง (Fisherman Kitchen)</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> อำเภอทับสะแก จังหวัดประจวบคีรีขันธ์</p>
+              <p class="mb-3 text-secondary">ร้านอาหารบรรยากาศธีมชาวประมง มีเมนูอาหารทะเลและเครื่องดื่ม เหมาะแวะรับประทานระหว่างเดินทาง</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fisherman+Kitchen+Thap+Sakae+Prachuap+Khiri+Khan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="ทับสะแก" data-search="ซีดั๊ก Seaduck ทับสะแก อาหารทะเล แหลมกุ่ม หมึกทอดกระเทียม">
+          <article class="restaurant-card">
+            <img alt="อาหารจากร้าน Seaduck @ Thapsakae อำเภอทับสะแก" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/800x0/2017/10/24/a4ebd9e55e71451594a0abc178fdf702.jpg"/>
+            <div class="photo-credit">ภาพอาหารจาก <a href="https://www.wongnai.com/restaurants/193485Ld-seaduck-thapsakae" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">ทับสะแก · ซีฟู้ดริมทะเล</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">Seaduck @ Thapsakae</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ริมหาดแหลมกุ่ม ภายในโรงแรมเอกเขนก</p>
+              <p class="mb-3 text-secondary">ร้านอาหารริมทะเลที่มีอาหารทะเล อาหารไทยและนานาชาติ เมนูแนะนำ ได้แก่ ปลาหมึกทอดกระเทียม และข้าวผัดปูกรรเชียง</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Seaduck+at+Thapsakae+Laem+Kum+Prachuap+Khiri+Khan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="ทับสะแก" data-search="ขนมจีนทุ่งประดู่ ทับสะแก ขนมจีน">
+          <article class="restaurant-card">
+            <img alt="ภาพขนมจีนทุ่งประดู่ ทับสะแก" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://www.lemon8-app.com/seo/image?index=0&amp;item_id=7330127201012056577&amp;sign=6ceb2b4797b3e842e1340767ee551811"/>
+            <div class="photo-credit">ภาพขนมจีนทุ่งประดู่จาก <a href="https://www.lemon8-app.com/@9dreamcatcher/7330127201012056577?region=th" rel="noopener" target="_blank">Lemon8</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">ทับสะแก · อาหารพื้นถิ่น</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ขนมจีนทุ่งประดู่</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> หมู่ 2 ตำบลทับสะแก</p>
+              <p class="mb-3 text-secondary">ร้านขนมจีนท้องถิ่นที่มีรีวิวกล่าวถึงน้ำยาและผักเครื่องเคียง เหมาะสำหรับมื้อเช้าหรือกลางวัน</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Khanom+Jeen+Thung+Pradu+Thap+Sakae" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- BANG SAPHAN -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="บางสะพาน" data-search="ไอทะเล I TALAY บางสะพาน ซีฟู้ด หาดสวนหลวง">
+          <article class="restaurant-card">
+            <img alt="อาหารทะเลที่ร้าน I TALAY บางสะพาน" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/400x0/2021/11/12/6fd9256caf344d4299fb4ee366b2513f.jpg"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.wongnai.com/reviews/ed8a60f23d3a4acfa5a9fa9ca253adef" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">บางสะพาน · ซีฟู้ดริมทะเล</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">I TALAY Restaurant</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> บริเวณหาดสวนหลวง</p>
+              <p class="mb-3 text-secondary">ร้านอาหารริมทะเลที่มีทั้งโซนรับลมและพื้นที่นั่งสบาย เมนูเน้นอาหารทะเลและอาหารไทย</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=I+TALAY+Restaurant+Bang+Saphan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="บางสะพาน" data-search="ล้านทะเลซีฟู้ด บางสะพาน แม่รำพึง">
+          <article class="restaurant-card">
+            <img alt="ภาพอาหารทะเลหมวดอาหารทะเล" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://www.lemon8-app.com/seo/image?index=0&amp;item_id=7339838273356923394&amp;sign=e05966a168d1ac2e645ffbbb16bd39e0"/>
+            <div class="photo-credit">ภาพอาหารทะเลจาก <a href="https://www.lemon8-app.com/@minttnimsusu/7339838273356923394?region=th" rel="noopener" target="_blank">Lemon8</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">บางสะพาน · ซีฟู้ด</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ล้านทะเลซีฟู้ด</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ตำบลแม่รำพึง</p>
+              <p class="mb-3 text-secondary">ร้านอาหารทะเลใกล้ชายหาดแม่รำพึง เป็นอีกตัวเลือกสำหรับผู้ที่ต้องการรับประทานอาหารทะเลในบางสะพาน</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lan+Talay+Seafood+Mae+Ram+Phueng+Bang+Saphan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="บางสะพาน" data-search="หนูโภชนา บ้านกรูด บางสะพาน ซีฟู้ด">
+          <article class="restaurant-card">
+            <img alt="ภาพบรรยากาศร้านอาหารริมทะเล" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/1920x0/2023/11/06/575977db2f4a4537bdbd218e9a1d9fc1.jpg"/>
+            <div class="photo-credit">ภาพบรรยากาศร้านอาหารจาก <a href="https://www.wongnai.com/reviews/f821b6ed67f549529ef4bceb6d4c51e9" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">บางสะพาน · บ้านกรูด</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">หนูโภชนา</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> ตำบลธงชัย บ้านกรูด</p>
+              <p class="mb-3 text-secondary">ร้านอาหารท้องถิ่นย่านบ้านกรูด มีเมนูอาหารไทยและอาหารทะเล เหมาะสำหรับมื้อครอบครัว</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nu+Pochana+Ban+Krut+Bang+Saphan" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- BANG SAPHAN NOI -->
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="บางสะพานน้อย" data-search="ล้านเรื่องเล by เจ๊แสง บางสะพานน้อย อาหารทะเล">
+          <article class="restaurant-card">
+            <img alt="ภาพอาหารจริงจากร้านล้านเรื่องเล by เจ๊แสง" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://www.lemon8-app.com/seo/image?index=0&amp;item_id=7339838273356923394&amp;sign=e05966a168d1ac2e645ffbbb16bd39e0"/>
+            <div class="photo-credit">ภาพอาหารจริงจาก <a href="https://www.lemon8-app.com/@minttnimsusu/7339838273356923394?region=th" rel="noopener" target="_blank">Lemon8</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">บางสะพานน้อย · อาหารท้องถิ่น</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">ล้านเรื่องเล by เจ๊แสง</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> อำเภอบางสะพานน้อย</p>
+              <p class="mb-3 text-secondary">ร้านอาหารท้องถิ่นที่มีรีวิวชื่นชมรสชาติอาหารไทยและอาหารทะเล เหมาะกับผู้ที่อยากลองร้านในชุมชน</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lan+Rueang+Lay+by+Jae+Saeng+Bang+Saphan+Noi" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-md-6 col-xl-4 restaurant-item" data-district="บางสะพานน้อย" data-search="Cafe Fishery คาเฟ่ฟิชเชอรี บางสะพานน้อย ปากคลอง อาหาร คาเฟ่">
+          <article class="restaurant-card">
+            <img alt="บรรยากาศร้าน Cafe Fishery บางสะพานน้อย" class="food-photo" loading="lazy" referrerpolicy="no-referrer" src="https://img.wongnai.com/p/1920x0/2020/06/16/a304795185d34f84aa80731cf3adb672.jpg"/>
+            <div class="photo-credit">ภาพร้านจริงจาก <a href="https://www.wongnai.com/reviews/9b9e02a9bcb34629bc3deae36d7a9459" rel="noopener" target="_blank">Wongnai</a></div>
+            <div class="card-body">
+              <div><span class="district-tag">บางสะพานน้อย · คาเฟ่และอาหาร</span></div>
+              <h3 class="h5 fw-bold mt-2" style="color:var(--ink-navy);">Cafe Fishery</h3>
+              <p class="restaurant-meta mb-2"><i class="bi bi-geo-alt"></i> บ้านปากคลอง ใกล้ท่าเรือ</p>
+              <p class="mb-3 text-secondary">คาเฟ่และร้านอาหารในย่านปากคลอง มีทั้งเครื่องดื่ม ของหวาน และเมนูอาหาร เหมาะแวะก่อนหรือหลังเที่ยวเกาะทะลุ</p>
+              <a class="maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Fishery+Bang+Saphan+Noi" rel="noopener" target="_blank"><i class="bi bi-google"></i> เปิด Google Maps</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="no-results mt-4" id="noResults">
+        <i class="bi bi-search fs-1 d-block mb-2"></i>
+        <h3 class="h5 fw-bold">ไม่พบร้านอาหารที่ค้นหา</h3>
+        <p class="mb-0">ลองเปลี่ยนคำค้นหาหรือเลือกทุกอำเภออีกครั้ง</p>
+      </div>
+    </section>
+
+    <section class="note p-4 p-md-5 mt-5">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <h2 class="h4 fw-bold section-heading">ก่อนเดินทางไปร้านอาหาร</h2>
+          <p class="mb-0">กดปุ่ม Google Maps เพื่อค้นหาชื่อร้านในแผนที่ ตรวจสอบตำแหน่ง เวลาเปิดบริการ และเส้นทางอีกครั้งก่อนออกเดินทาง เพราะข้อมูลร้านอาหารอาจเปลี่ยนแปลงได้</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a class="btn-forest px-4" href="places.html">ค้นหาที่เที่ยว <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <p class="small text-secondary mt-4 mb-0">หมายเหตุ: คัดเลือกร้านจากรายชื่อและรีวิวร้านอาหารที่เผยแพร่บนเว็บไซต์ท่องเที่ยวและแพลตฟอร์มรีวิว รายชื่อเป็นตัวอย่างร้านแนะนำ ไม่ใช่การจัดอันดับอย่างเป็นทางการ กรุณาตรวจสอบเวลาเปิดและรายละเอียดกับร้านก่อนเดินทาง</p>
+  </main>
+
+  <!-- ส่วนท้ายเว็บมาตรฐานทุกหน้า -->
+  <footer class="site-footer">
+    <p>ศุภิสรา เฉลียวยิ่ง 075 | งานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+    <p>เที่ยวบ้านเรา · จังหวัดประจวบคีรีขันธ์</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("mainNavList");
+      const btn = document.querySelector(".nav-toggle");
+      const isOpen = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen);
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const districtSelect = document.getElementById('districtSelect');
+    const items = [...document.querySelectorAll('.restaurant-item')];
+    const count = document.getElementById('resultCount');
+    const noResults = document.getElementById('noResults');
+    const pills = [...document.querySelectorAll('#districtPills button')];
+
+    function filterRestaurants() {
+      const keyword = searchInput.value.trim().toLocaleLowerCase('th');
+      const district = districtSelect.value;
+      let visible = 0;
+      items.forEach(item => {
+        const text = (item.innerText + ' ' + item.dataset.search).toLocaleLowerCase('th');
+        const show = (district === 'all' || item.dataset.district === district) && (!keyword || text.includes(keyword));
+        item.classList.toggle('d-none', !show);
+        if (show) visible++;
+      });
+      count.textContent = `พบ ${visible} ร้าน`;
+      noResults.style.display = visible ? 'none' : 'block';
+      pills.forEach(p => p.classList.toggle('active', p.dataset.district === district));
+    }
+
+    searchInput.addEventListener('input', filterRestaurants);
+    districtSelect.addEventListener('change', filterRestaurants);
+    pills.forEach(p => p.addEventListener('click', () => { districtSelect.value = p.dataset.district; filterRestaurants(); }));
+    document.getElementById('resetButton').addEventListener('click', () => { searchInput.value = ''; districtSelect.value = 'all'; filterRestaurants(); });
+    filterRestaurants();
+  </script>
+</body>
+</html>

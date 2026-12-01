@@ -1,0 +1,633 @@
+/* =========================================================
+   สไตล์หลักของเว็บไซต์ "เที่ยวบ้านเรา | จังหวัดประจวบคีรีขันธ์"
+   โทนสีกรมท่า / น้ำเงินเข้มเรียบหรู (Deep Ink Navy & Warm Alabaster)
+   เน้นความละเมียดละไม พื้นที่ว่างหายใจได้ และภาพลักษณ์งานออกแบบจริง
+   ========================================================= */
+
+:root {
+  --ink-navy: #0e2036;        /* กรมท่าหมึกเข้ม — หัวข้อและกรอบนำทาง */
+  --royal-slate: #19385c;     /* น้ำเงินรอยัลหม่น — ปุ่มหลักและป้ายสถานะ */
+  --steel-muted: #52677d;     /* เทาอมน้ำเงินละมุน — คำอธิบายรองและข้อมูลประกอบ */
+  --mist-navy: #e9eef4;       /* น้ำเงินหมอกอ่อน — แท็กและแถบพื้นรอง */
+  --alabaster: #f4f2ed;       /* พื้นหลังโทนงาช้างเทาอุ่น — นวลสบายตาและดูแพง */
+  --ivory-card: #fbfaf8;      /* พื้นการ์ดสีงาช้างนวล — อ่อนโยนกว่าขาวจ้า */
+  --hairline: #dde2e8;        /* เส้นคั่นบางเฉียบ 1px */
+  --body-ink: #172330;        /* สีตัวอักษรหลัก */
+  --antique-gold: #b08d4f;    /* ทองหม่นโบราณ — แต้มเฉพาะเส้น/กรอบเล็กน้อย */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--alabaster);
+  color: var(--body-ink);
+  font-family: "Leelawadee UI", "Tahoma", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= แถบเมนูด้านบน (เรียบ ขรึม คมชัด) ================= */
+.site-navbar {
+  background-color: var(--ink-navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.site-navbar .nav-container {
+  width: min(94%, 1160px);
+  margin: 0 auto;
+  padding: 0.88rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #f8f7f4;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.site-brand:hover {
+  color: #f8f7f4;
+  opacity: 0.9;
+}
+
+.brand-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(176, 141, 79, 0.45);
+  color: #e4cfa7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
+.brand-title {
+  font-size: 1.16rem;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  color: #f8f7f4;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: #b4c2d1;
+  font-weight: 400;
+  letter-spacing: 0.7px;
+}
+
+.nav-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8f7f4;
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.site-nav-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav-list li {
+  margin: 0;
+}
+
+.site-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.88rem;
+  color: #d6dfe9;
+  text-decoration: none;
+  font-size: 0.91rem;
+  font-weight: 600;
+  border-radius: 7px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+
+.site-nav-list a i {
+  font-size: 0.92rem;
+  opacity: 0.82;
+}
+
+.site-nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.site-nav-list a.active,
+.site-nav-list a[aria-current="page"] {
+  background-color: var(--ivory-card);
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+.site-nav-list a.active i,
+.site-nav-list a[aria-current="page"] i {
+  color: var(--royal-slate);
+  opacity: 1;
+}
+
+.site-nav-list a.nav-login {
+  border: 1px solid rgba(176, 141, 79, 0.48);
+  color: #e6d2ab;
+  margin-left: 0.35rem;
+}
+
+.site-nav-list a.nav-login:hover {
+  background-color: rgba(176, 141, 79, 0.14);
+  color: #fff6e5;
+}
+
+.site-nav-list a.nav-login.active,
+.site-nav-list a.nav-login[aria-current="page"] {
+  background-color: #e6d2ab;
+  border-color: #e6d2ab;
+  color: var(--ink-navy);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--antique-gold);
+  outline-offset: 2px;
+}
+
+/* ================= ส่วนหัวแบนเนอร์ (Hero Banner โทนกรมท่าหมึกขรึม) ================= */
+.page-hero {
+  background: linear-gradient(180deg, rgba(14, 32, 54, 0.88) 0%, rgba(14, 32, 54, 0.94) 100%),
+              url("images/aomanow.jpg") center/cover no-repeat;
+  color: #f8f7f4;
+  padding: 3.85rem 0 3.6rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(176, 141, 79, 0.22);
+}
+
+.page-hero.hero-food {
+  background: linear-gradient(180deg, rgba(14, 32, 54, 0.88) 0%, rgba(14, 32, 54, 0.94) 100%),
+              url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
+  text-align: left;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(176, 141, 79, 0.45);
+  color: #ead7b0;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.7px;
+  padding: 0.34rem 0.92rem;
+  border-radius: 50rem;
+  margin-bottom: 1rem;
+}
+
+.page-hero h1 {
+  margin: 0 0 0.72rem;
+  font-size: clamp(1.85rem, 3.8vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: #f8f7f4;
+}
+
+.page-hero p {
+  margin: 0 auto;
+  max-width: 690px;
+  color: #d2dce6;
+  font-size: 1.03rem;
+}
+
+.page-hero.hero-food p {
+  margin: 0;
+}
+
+/* ================= พื้นที่เนื้อหาหลัก (Main Container) ================= */
+.page-container {
+  width: min(92%, 1120px);
+  margin: 0 auto;
+  padding: 2.5rem 0 3.6rem;
+  flex: 1;
+}
+
+.section-heading {
+  color: var(--ink-navy);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 0;
+  margin-bottom: 0.42rem;
+}
+
+/* ================= การ์ดและปุ่มมาตรฐาน ================= */
+.content-card {
+  background-color: var(--ivory-card);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 3px 14px rgba(14, 32, 54, 0.03);
+  margin-bottom: 1.5rem;
+}
+
+.btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--royal-slate);
+  color: #f8f7f4;
+  border: 1px solid var(--royal-slate);
+  border-radius: 8px;
+  padding: 0.64rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-forest:hover {
+  background-color: var(--ink-navy);
+  border-color: var(--ink-navy);
+  color: #ffffff;
+}
+
+.btn-outline-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: var(--ivory-card);
+  color: var(--ink-navy);
+  border: 1px solid #cfd6df;
+  border-radius: 8px;
+  padding: 0.56rem 1.05rem;
+  font-weight: 700;
+  font-size: 0.91rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-outline-forest:hover {
+  background-color: var(--mist-navy);
+  border-color: var(--royal-slate);
+  color: var(--ink-navy);
+}
+
+/* ================= หน้าแรก (Home Page & Slider) ================= */
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 6px 20px rgba(14, 32, 54, 0.05);
+  background: #dfe4ea;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s ease;
+}
+
+.slide-item {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.6rem 1.8rem 1.3rem;
+  background: linear-gradient(to top, rgba(14, 32, 54, 0.9), rgba(14, 32, 54, 0));
+  color: #f8f7f4;
+  text-align: left;
+}
+
+.slide-caption h3 {
+  margin: 0 0 0.22rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.slide-caption p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: #d6dfe9;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 32, 54, 0.75);
+  color: #f8f7f4;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease;
+  z-index: 2;
+}
+
+.slider-btn:hover {
+  background: var(--ink-navy);
+}
+
+.slider-btn.prev { left: 14px; }
+.slider-btn.next { right: 14px; }
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 1rem 0 1.5rem;
+}
+
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c7d0da;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dots span.active {
+  background: var(--royal-slate);
+  width: 22px;
+  border-radius: 99px;
+}
+
+/* ================= หน้าแผนเที่ยว (Timeline) ================= */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background-color: var(--ivory-card);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 1.05rem 1.25rem;
+}
+
+.step-badge {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--royal-slate);
+  color: #f8f7f4;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.district-pill {
+  display: inline-block;
+  background-color: var(--mist-navy);
+  color: var(--royal-slate);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 0.15rem 0.65rem;
+  border-radius: 50rem;
+  margin-left: 0.35rem;
+}
+
+/* ================= หน้าข้อมูลการเดินทาง (Travel) ================= */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.checklist li::before {
+  content: "•";
+  position: absolute;
+  left: 0.25rem;
+  top: -0.05rem;
+  color: var(--antique-gold);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* ================= หน้าเข้าสู่ระบบ (Login) ================= */
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  flex: 1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--ivory-card);
+  padding: 2.1rem 1.85rem;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(14, 32, 54, 0.04);
+}
+
+.login-card h1 {
+  margin: 0 0 0.35rem;
+  text-align: center;
+  color: var(--ink-navy);
+  font-size: 1.62rem;
+  font-weight: 800;
+}
+
+.login-card .subtitle {
+  margin: 0 0 1.6rem;
+  text-align: center;
+  color: var(--steel-muted);
+  font-size: 0.92rem;
+}
+
+.form-field {
+  margin-bottom: 1.15rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.42rem;
+  color: var(--body-ink);
+  font-size: 0.91rem;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid #cfd6df;
+  border-radius: 8px;
+  background-color: var(--ivory-card);
+  color: var(--body-ink);
+  font: inherit;
+  font-size: 0.94rem;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--royal-slate);
+  box-shadow: 0 0 0 3px rgba(25, 56, 92, 0.11);
+  outline: none;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.password-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.demo-box {
+  margin-top: 1.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: 9px;
+  background-color: var(--mist-navy);
+  border: 1px solid var(--hairline);
+  color: var(--steel-muted);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+/* ================= ส่วนท้ายเว็บไซต์ (Footer มาตรฐานทุกหน้า) ================= */
+.site-footer {
+  background-color: var(--ink-navy);
+  color: #c5d0dc;
+  text-align: center;
+  padding: 1.55rem 1rem;
+  font-size: 0.87rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(176, 141, 79, 0.25);
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+/* ================= รองรับหน้าจอมือถือ (Responsive) ================= */
+@media (max-width: 960px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .site-navbar nav {
+    width: 100%;
+  }
+
+  .site-nav-list {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 0 0.25rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .site-nav-list.open {
+    display: flex;
+  }
+
+  .site-nav-list a {
+    padding: 0.62rem 0.9rem;
+    border-radius: 8px;
+  }
+
+  .site-nav-list a.nav-login {
+    margin-left: 0;
+    margin-top: 0.25rem;
+    justify-content: center;
+  }
+
+  .slider-wrapper {
+    height: 260px;
+  }
+}
